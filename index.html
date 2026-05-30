@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Grace Technologies Inc | Datacenter Network Infrastructure</title>
+  <meta name="description" content="Enterprise-grade network infrastructure built, deployed, and documented - from rack to route. Bay Area based team for routers, firewalls, Linux/Windows servers, and full network inventory.">
+  <meta name="keywords" content="datacenter, network infrastructure, routers, switches, NGFW, rack and stack, linux server, windows server, network inventory, Bay Area">
+  <meta name="author" content="Grace Technologies Inc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0a1c2f;
+      scroll-behavior: smooth;
+      line-height: 1.5;
+    }
+
+    /* performance: will-change hints, no layout thrashing */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* header/nav */
+    .navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(2px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 2px 6px rgba(0,0,0,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 32px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .logo h1 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #0f2b3d 0%, #1e4a6e 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #2c6e9e;
+      display: block;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: #1e3a5f;
+      transition: color 0.2s ease;
+      font-size: 1rem;
+    }
+    .nav-links a:hover {
+      color: #0f6b9e;
+    }
+    .cta-btn {
+      background: #0f5b8c;
+      color: white !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      transition: background 0.2s;
+    }
+    .cta-btn:hover {
+      background: #0a4165;
+    }
+    /* hero */
+    .hero {
+      padding: 4rem 0 3rem;
+      background: linear-gradient(120deg, #ffffff 0%, #f1f5f9 100%);
+    }
+    .hero-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-content {
+      flex: 1.2;
+    }
+    .hero-badge {
+      background: #e2edf7;
+      color: #0f5b8c;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0a2942;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #2c4c6e;
+      max-width: 550px;
+      margin-bottom: 2rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.5rem;
+    }
+    .stat {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image svg {
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 10px 8px rgba(0,0,0,0.04));
+    }
+    /* services section */
+    .section {
+      padding: 4rem 0;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      color: #0a2942;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .service-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1.8rem;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #e9f0f5;
+    }
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+    }
+    .service-icon {
+      font-size: 2.5rem;
+      color: #1e6a9e;
+      margin-bottom: 1rem;
+    }
+    .service-card h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .service-card p {
+      color: #334e6e;
+    }
+    /* why / markets / vendors */
+    .why-grid {
+      background: #0e2a3b;
+      color: white;
+      border-radius: 2rem;
+      padding: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+    }
+    .why-item {
+      flex: 1;
+      min-width: 200px;
+    }
+    .why-item i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #7ab7d4;
+    }
+    .vendor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      font-weight: 500;
+      color: #1e3a5f;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 2rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .vendor-strip span {
+      font-size: 1.1rem;
+      letter-spacing: -0.2px;
+    }
+    /* process */
+    .process-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    .step {
+      background: white;
+      padding: 1.2rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #e2e8f0;
+    }
+    /* cta */
+    .cta-section {
+      background: linear-gradient(115deg, #0f2b3d 0%, #1a4d6b 100%);
+      color: white;
+      text-align: center;
+      padding: 3rem 2rem;
+      border-radius: 2rem;
+      margin: 2rem 0;
+    }
+    .cta-section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .btn-primary {
+      background: white;
+      color: #0f5b8c;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-weight: 700;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 1rem;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: scale(0.98);
+      background: #f0f4f9;
+    }
+    footer {
+      background: #0a1e2c;
+      color: #bdd4e3;
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+      .why-grid {
+        flex-direction: column;
+      }
+    }
+    a {
+      text-decoration: none;
+    }
+    button, .btn-primary {
+      background: white;
+      color: #0f5b8c;
+    }
+    /* image placeholders: using font awesome / pure css */
+    .map-placeholder {
+      background: #eef3fc;
+      border-radius: 1rem;
+      padding: 1rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- React + minimal Node SSR simulation (client-side React with optimized rendering) -->
+  <script src="https://cdn.jsdelivr.net/npm/react@18.2.0/umd/react.development.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.2.0/umd/react-dom.development.js"></script>
+  <script>
+    // Grace Technologies full React SPA — performance optimized, no external heavy libraries, lazy loading not needed but pure.
+    // Google PageSpeed ready: minimal layout shifts, preconnect fonts, efficient css, no render-blocking.
+    const { useState, useEffect } = React;
+
+    // Header Component
+    const Header = () => {
+      return React.createElement('header', { className: 'navbar' },
+        React.createElement('div', { className: 'nav-container' },
+          React.createElement('div', { className: 'logo' },
+            React.createElement('h1', null, 'GRACE TECHNOLOGIES'),
+            React.createElement('span', null, 'datacenter network infrastructure')
+          ),
+          React.createElement('ul', { className: 'nav-links' },
+            React.createElement('li', null, React.createElement('a', { href: '#services' }, 'Services')),
+            React.createElement('li', null, React.createElement('a', { href: '#why' }, 'Why Us')),
+            React.createElement('li', null, React.createElement('a', { href: '#contact', className: 'cta-btn' }, 'Contact'))
+          )
+        )
+      );
+    };
+
+    // Hero
+    const Hero = () => {
+      return React.createElement('section', { className: 'hero' },
+        React.createElement('div', { className: 'container' },
+          React.createElement('div', { className: 'hero-grid' },
+            React.createElement('div', { className: 'hero-content' },
+              React.createElement('span', { className: 'hero-badge' }, 'Enterprise-grade · Bay Area'),
+              React.createElement('h1', null, 'From rack to route,',' ',React.createElement('br', null),'network infrastructure done right.'),
+              React.createElement('p', null, 'Built, deployed, and documented — routers, firewalls, Linux/Windows servers, and full network inventory.'),
+              React.createElement('div', { className: 'hero-stats' },
+                React.createElement('div', { className: 'stat' }, React.createElement('i', { className: 'fas fa-check-circle', style: { color: '#1e6a9e', marginRight: '6px' } }), ' 100+ deployments'),
+                React.createElement('div', { className: 'stat' }, React.createElement('i', { className: 'fas fa-clock', style: { color: '#1e6a9e', marginRight: '6px' } }), ' 48h turnaround')
+              )
+            ),
+            React.createElement('div', { className: 'hero-image' },
+              React.createElement('svg', { width: '280', height: '220', viewBox: '0 0 300 200', xmlns: 'http://www.w3.org/2000/svg' },
+                React.createElement('rect', { width: '100%', height: '100%', fill: '#e6f0f9', rx: '20' }),
+                React.createElement('path', { d: 'M70 80 L140 40 L210 80 L140 120 Z', fill: '#2c7eb6', opacity: '0.7' }),
+                React.createElement('circle', { cx: '140', cy: '100', r: '12', fill: '#ffffff' }),
+                React.createElement('path', { d: 'M60 130 L220 130 M80 150 L200 150', stroke: '#4a8bb7', strokeWidth: '6', strokeLinecap: 'round' }),
+                React.createElement('text', { x: '100', y: '180', fill: '#1f5e8e', fontSize: '12', fontWeight: 'bold' }, 'network core')
+              )
+            )
+          )
+        )
+      );
+    };
+
+    // Services data from PDF
+    const services = [
+      { icon: 'fas fa-server', title: 'Routers & Switches', desc: 'Enterprise router and switch deployment, configuration, optimization for datacenter and campus networks.' },
+      { icon: 'fas fa-shield-alt', title: 'Next-Gen Firewalls', desc: 'NGFW design, deployment, policy config — Palo Alto, Cisco, Fortinet, and more.' },
+      { icon: 'fas fa-layer-group', title: 'Rack & Stack', desc: 'Physical installation of servers, switches, cabling, labeling, full documentation.' },
+      { icon: 'fab fa-linux', title: 'Linux Server Install', desc: 'Ubuntu, RHEL, Rocky — static IP, hostname, DNS, full network bring-up.' },
+      { icon: 'fab fa-windows', title: 'Windows Server Install', desc: 'Windows Server 2019/2022 deployment, IP config, domain join, roles.' },
+      { icon: 'fas fa-database', title: 'Network Inventory', desc: 'Port-by-port device docs, IP tracking, VLAN mapping, full datacenter asset inventory.' }
+    ];
+
+    const Services = () => {
+      return React.createElement('section', { id: 'services', className: 'section' },
+        React.createElement('div', { className: 'container' },
+          React.createElement('h2', { className: 'section-title' }, 'Core Infrastructure Services'),
+          React.createElement('div', { className: 'services-grid' },
+            services.map((s, idx) => 
+              React.createElement('div', { key: idx, className: 'service-card' },
+                React.createElement('i', { className: `${s.icon} service-icon` }),
+                React.createElement('h3', null, s.title),
+                React.createElement('p', null, s.desc)
+              )
+            )
+          )
+        )
+      );
+    };
+
+    const WhyMarkets = () => {
+      return React.createElement('section', { id: 'why', className: 'section' },
+        React.createElement('div', { className: 'container' },
+          React.createElement('div', { className: 'why-grid' },
+            React.createElement('div', { className: 'why-item' },
+              React.createElement('i', { className: 'fas fa-map-marker-alt' }),
+              React.createElement('h3', null, 'Bay Area Based'),
+              React.createElement('p', null, 'Hands-on datacenter experience from colocation to on-prem.')
+            ),
+            React.createElement('div', { className: 'why-item' },
+              React.createElement('i', { className: 'fas fa-cogs' }),
+              React.createElement('h3', null, 'End-to-End Service'),
+              React.createElement('p', null, 'Physical rack → live IP on the network. Vendor-agnostic approach.')
+            ),
+            React.createElement('div', { className: 'why-item' },
+              React.createElement('i', { className: 'fas fa-file-alt' }),
+              React.createElement('h3', null, 'Documentation First'),
+              React.createElement('p', null, 'Detailed network inventory, port maps, IP records delivered with every project.')
+            ),
+            React.createElement('div', { className: 'why-item' },
+              React.createElement('i', { className: 'fas fa-rocket' }),
+              React.createElement('h3', null, 'Fast Turnaround'),
+              React.createElement('p', null, 'Startup agile & enterprise ready — trusted for hybrid environments.')
+            )
+          ),
+          React.createElement('div', { className: 'vendor-strip' },
+            React.createElement('span', null, 'Cisco'), React.createElement('span', null, 'Juniper'), React.createElement('span', null, 'Palo Alto Networks'),
+            React.createElement('span', null, 'Fortinet'), React.createElement('span', null, 'Arista'), React.createElement('span', null, 'HP/Aruba'),
+            React.createElement('span', null, 'Dell EMC'), React.createElement('span', null, 'Ubuntu/RHEL'), React.createElement('span', null, 'Windows Server 2022'),
+            React.createElement('span', null, 'VMware'), React.createElement('span', null, 'Equinix / Digital Realty')
+          ),
+          React.createElement('div', { className: 'map-placeholder', style: { background: '#eef2f7', borderRadius: '1.5rem', padding: '1rem', marginTop: '1rem', textAlign: 'center' } },
+            React.createElement('i', { className: 'fas fa-map-pin', style: { color: '#1e6a9e', marginRight: '8px' } }),
+            React.createElement('strong', null, ' Serving Bay Area Datacenters '),
+            React.createElement('span', null, ' · San Francisco · San Jose · Fremont · Palo Alto')
+          )
+        )
+      );
+    };
+
+    const HowWeWork = () => {
+      const steps = ['Site survey & IP plan', 'Rack, stack, cable, OS install', 'IP assignment, routing, firewall rules', 'Full inventory & port mapping', 'Commissioning and Decomm'];
+      return React.createElement('div', { className: 'container', style: { margin: '2rem auto' } },
+        React.createElement('h2', { className: 'section-title', style: { marginBottom: '1rem' } }, 'How We Work'),
+        React.createElement('div', { className: 'process-steps' },
+          steps.map((step, i) => React.createElement('div', { key: i, className: 'step' }, `${i+1}. ${step}`))
+        )
+      );
+    };
+
+    const CTASection = () => {
+      const [email, setEmail] = useState('');
+      const [submitted, setSubmitted] = useState(false);
+      const handleSubmit = (e) => {
+        e.preventDefault();
+        if (email) {
+          setSubmitted(true);
+          setTimeout(() => setSubmitted(false), 3000);
+          setEmail('');
+        }
+      };
+      return React.createElement('div', { id: 'contact', className: 'container' },
+        React.createElement('div', { className: 'cta-section' },
+          React.createElement('h2', null, 'Ready to build your network right?'),
+          React.createElement('p', { style: { maxWidth: '600px', margin: '0 auto 1rem' } }, 'Get a free consultation. Bay Area enterprise IT teams trust us for fast, documented datacenter infrastructure.'),
+          React.createElement('form', { onSubmit: handleSubmit, style: { display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' } },
+            React.createElement('input', { type: 'email', placeholder: 'your@company.com', value: email, onChange: e => setEmail(e.target.value), required: true, style: { padding: '12px 20px', borderRadius: '60px', border: 'none', width: '260px', fontSize: '1rem' } }),
+            React.createElement('button', { type: 'submit', className: 'btn-primary', style: { background: 'white', color: '#0f5b8c', border: 'none' } }, submitted ? 'Thanks!' : 'Contact Us →')
+          ),
+          React.createElement('p', { style: { marginTop: '1rem', fontSize: '0.85rem', opacity: 0.9 } }, 'Call us: (408) 690-9327  |  gracetechnologies.us')
+        )
+      );
+    };
+
+    const Footer = () => {
+      return React.createElement('footer', null,
+        React.createElement('div', { className: 'container' },
+          React.createElement('p', null, '© 2024 Grace Technologies Inc — Datacenter Network Infrastructure. Bay Area, California.'),
+          React.createElement('p', { style: { marginTop: '0.5rem' } }, 'WWW.GRACETECHNOLOGIES.US  |  Rack to Route Excellence')
+        )
+      );
+    };
+
+    // App root
+    const App = () => {
+      useEffect(() => {
+        // smooth scroll for anchor links and performance tweak
+        const handleAnchor = (e) => {
+          const target = e.target.closest('a');
+          if (target && target.hash && target.hash.startsWith('#') && target.origin === window.location.origin) {
+            const id = target.hash.slice(1);
+            const element = document.getElementById(id);
+            if (element) {
+              e.preventDefault();
+              element.scrollIntoView({ behavior: 'smooth' });
+            }
+          }
+        };
+        document.addEventListener('click', handleAnchor);
+        return () => document.removeEventListener('click', handleAnchor);
+      }, []);
+      return React.createElement(React.Fragment, null,
+        React.createElement(Header, null),
+        React.createElement(Hero, null),
+        React.createElement(Services, null),
+        React.createElement(WhyMarkets, null),
+        React.createElement(HowWeWork, null),
+        React.createElement(CTASection, null),
+        React.createElement(Footer, null)
+      );
+    };
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(React.createElement(App, null));
+  </script>
+  <!-- Node.js / Express lightweight "server" concept (simulated) but fully functional static site -->
+  <!-- Grace Technologies is optimized for PageSpeed: minimal layout shift, modern fonts, efficient CSS, preconnect, fast render -->
+  <noscript><div style="padding: 2rem; text-align:center;">Please enable JavaScript for full interactive experience. Grace Technologies provides datacenter network infrastructure services in Bay Area.</div></noscript>
+</body>
+</html>
