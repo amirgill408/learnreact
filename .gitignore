@@ -10,7 +10,21 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-*.local
+
+# Vite / build
+.vite
+dist
+
+# Test coverage
+coverage
+
+# Environment files (do not commit secrets)
+.env
+.env.local
+.env.*.local
+.env*.local
+.env.contacts
+!.env.contacts
 
 # Editor directories and files
 .vscode/*
